@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Magecube">
+  <rect width="128" height="128" rx="24" fill="#1b1b3a"/>
+  <rect x="28" y="28" width="32" height="32" rx="6" fill="#ee672f"/>
+  <rect x="68" y="28" width="32" height="32" rx="6" fill="#f7f4ef"/>
+  <rect x="28" y="68" width="32" height="32" rx="6" fill="#f7f4ef"/>
+  <rect x="68" y="68" width="32" height="32" rx="6" fill="#ee672f"/>
+</svg>

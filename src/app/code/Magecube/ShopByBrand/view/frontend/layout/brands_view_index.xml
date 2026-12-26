@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" layout="1column" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="catalog_list_item"/>
+    <update handle="catalog_product_prices"/>
+    <head>
+        <css src="Magecube_ShopByBrand::css/brands.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="magecube.brands.view"
+                   template="Magecube_ShopByBrand::brand/view.phtml">
+                <arguments>
+                    <argument name="brand_view_model" xsi:type="object">Magecube\ShopByBrand\ViewModel\BrandView</argument>
+                </arguments>
+                <block class="Magecube\ShopByBrand\Block\Product\BrandList"
+                       name="brand.products.list"
+                       as="product_list"
+                       template="Magento_Catalog::product/list.phtml">
+                    <block class="Magento\Catalog\Block\Product\ProductList\Toolbar"
+                           name="product_list_toolbar"
+                           template="Magento_Catalog::product/list/toolbar.phtml">
+                        <block class="Magento\Theme\Block\Html\Pager" name="product_list_toolbar_pager"/>
+                    </block>
+                    <action method="setToolbarBlockName">
+                        <argument name="name" xsi:type="string">product_list_toolbar</argument>
+                    </action>
+                </block>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

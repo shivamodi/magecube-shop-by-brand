@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+
+use Magecube\ShopByBrand\ViewModel\BrandView;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var BrandView $brandView */
+$brandView = $block->getData('brand_view_model');
+$product = $brandView->getCurrentProduct();
+if (!$product || !$product->getData('manufacturer')) {
+    return;
+}
+$url = $brandView->getBrandUrlByOptionId((int) $product->getData('manufacturer'));
+$label = $product->getAttributeText('manufacturer');
+if (!$url || !$label) {
+    return;
+}
+?>
+<p class="magecube-product-brand text-sm mb-2">
+    <span class="text-slate-500"><?= $escaper->escapeHtml(__('Brand')) ?>:</span>
+    <a class="font-semibold text-primary" href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml((string) $label) ?></a>
+</p>

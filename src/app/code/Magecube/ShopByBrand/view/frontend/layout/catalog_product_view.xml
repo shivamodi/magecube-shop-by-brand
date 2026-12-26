@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="product.info.additional">
+            <block class="Magento\Framework\View\Element\Template"
+                   name="magecube.product.brand"
+                   template="Magecube_ShopByBrand::product/brand.phtml"
+                   before="-">
+                <arguments>
+                    <argument name="brand_view_model" xsi:type="object">Magecube\ShopByBrand\ViewModel\BrandView</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Magecube_ShopByBrand::brands"
+             title="Shop by Brand"
+             translate="title"
+             module="Magecube_ShopByBrand"
+             sortOrder="80"
+             parent="Magento_Catalog::catalog"
+             action="magecube_brand/brand/index"
+             resource="Magecube_ShopByBrand::brands"/>
+    </menu>
+</config>

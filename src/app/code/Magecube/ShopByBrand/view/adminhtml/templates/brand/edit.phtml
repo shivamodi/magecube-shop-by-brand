@@ -1,0 +1,71 @@
+<?php
+/** @var \Magecube\ShopByBrand\Block\Adminhtml\Brand\Edit $block */
+$brand = $block->getBrand();
+$logoUrl = $brand ? $block->getLogoUrl($brand->getLogo()) : null;
+?>
+<form action="<?= $block->escapeUrl($block->getSaveUrl()) ?>" method="post" enctype="multipart/form-data">
+    <?= $block->getBlockHtml('formkey') ?>
+    <input type="hidden" name="brand_id" value="<?= $brand ? (int) $brand->getBrandId() : 0 ?>">
+    <fieldset class="admin__fieldset">
+        <div class="admin__field">
+            <label class="admin__field-label" for="name"><?= $block->escapeHtml(__('Name')) ?></label>
+            <div class="admin__field-control"><input class="admin__control-text" id="name" name="name" required value="<?= $block->escapeHtmlAttr($brand ? $brand->getName() : '') ?>"></div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="slug"><?= $block->escapeHtml(__('Slug')) ?></label>
+            <div class="admin__field-control"><input class="admin__control-text" id="slug" name="slug" value="<?= $block->escapeHtmlAttr($brand ? $brand->getSlug() : '') ?>"></div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="option_id"><?= $block->escapeHtml(__('Manufacturer option')) ?></label>
+            <div class="admin__field-control">
+                <select class="admin__control-select" id="option_id" name="option_id">
+                    <option value="0"><?= $block->escapeHtml(__('Create from brand name')) ?></option>
+                    <?php foreach ($block->getManufacturerOptions() as $option): ?>
+                        <option value="<?= (int) $option['value'] ?>" <?= $brand && (int) $brand->getOptionId() === (int) $option['value'] ? 'selected' : '' ?>>
+                            <?= $block->escapeHtml($option['label']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="short_description"><?= $block->escapeHtml(__('Short description')) ?></label>
+            <div class="admin__field-control"><input class="admin__control-text" id="short_description" name="short_description" value="<?= $block->escapeHtmlAttr($brand ? (string) $brand->getShortDescription() : '') ?>"></div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="description"><?= $block->escapeHtml(__('Description')) ?></label>
+            <div class="admin__field-control"><textarea class="admin__control-textarea" id="description" name="description"><?= $block->escapeHtml($brand ? (string) $brand->getDescription() : '') ?></textarea></div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="logo"><?= $block->escapeHtml(__('Logo')) ?></label>
+            <div class="admin__field-control">
+                <input id="logo" name="logo" type="file" accept=".jpg,.jpeg,.png,.gif,.svg,.webp">
+                <?php if ($logoUrl): ?><p><img src="<?= $block->escapeUrl($logoUrl) ?>" alt="" width="80" height="80"></p><?php endif; ?>
+            </div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="sort_order"><?= $block->escapeHtml(__('Sort order')) ?></label>
+            <div class="admin__field-control"><input class="admin__control-text" id="sort_order" name="sort_order" type="number" value="<?= $brand ? (int) $brand->getSortOrder() : 0 ?>"></div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label"><?= $block->escapeHtml(__('Active')) ?></label>
+            <div class="admin__field-control"><input type="checkbox" name="is_active" value="1" <?= !$brand || $brand->isActive() ? 'checked' : '' ?>></div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label"><?= $block->escapeHtml(__('Featured')) ?></label>
+            <div class="admin__field-control"><input type="checkbox" name="is_featured" value="1" <?= $brand && $brand->isFeatured() ? 'checked' : '' ?>></div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="meta_title"><?= $block->escapeHtml(__('Meta title')) ?></label>
+            <div class="admin__field-control"><input class="admin__control-text" id="meta_title" name="meta_title" value="<?= $block->escapeHtmlAttr($brand ? (string) $brand->getMetaTitle() : '') ?>"></div>
+        </div>
+        <div class="admin__field">
+            <label class="admin__field-label" for="meta_description"><?= $block->escapeHtml(__('Meta description')) ?></label>
+            <div class="admin__field-control"><input class="admin__control-text" id="meta_description" name="meta_description" value="<?= $block->escapeHtmlAttr($brand ? (string) $brand->getMetaDescription() : '') ?>"></div>
+        </div>
+    </fieldset>
+    <div class="page-actions">
+        <a href="<?= $block->escapeUrl($block->getBackUrl()) ?>"><?= $block->escapeHtml(__('Back')) ?></a>
+        <button class="action-primary" type="submit"><?= $block->escapeHtml(__('Save brand')) ?></button>
+    </div>
+</form>

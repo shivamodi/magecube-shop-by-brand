@@ -1,0 +1,37 @@
+<?php
+declare(strict_types=1);
+
+use Magecube\ShopByBrand\ViewModel\BrandView;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var BrandView $brandView */
+$brandView = $block->getData('brand_view_model');
+$brands = $brandView->getBrands();
+?>
+<section class="py-6">
+    <h1 class="text-3xl font-bold mb-3"><?= $escaper->escapeHtml(__('Shop by Brand')) ?></h1>
+    <p class="text-slate-600 mb-8 max-w-2xl"><?= $escaper->escapeHtml(__('Browse Magecube catalog brands. Open a brand to see every product, then use layered filters for size, color, and price.')) ?></p>
+    <?php if ($brands === []): ?>
+        <div class="message info empty"><div><?= $escaper->escapeHtml(__('No brands are available yet.')) ?></div></div>
+    <?php else: ?>
+        <div class="magecube-brand-grid">
+            <?php foreach ($brands as $brand): ?>
+                <?php $logo = $brandView->getLogoUrl($brand); ?>
+                <a class="magecube-brand-card" href="<?= $escaper->escapeUrl($brandView->getBrandUrl($brand)) ?>">
+                    <?php if ($logo): ?>
+                        <img class="magecube-brand-logo" src="<?= $escaper->escapeUrl($logo) ?>" alt="<?= $escaper->escapeHtmlAttr($brand->getName()) ?>">
+                    <?php endif; ?>
+                    <span>
+                        <strong class="block text-lg"><?= $escaper->escapeHtml($brand->getName()) ?></strong>
+                        <?php if ($brand->getShortDescription()): ?>
+                            <span class="block text-sm text-slate-600 mt-1"><?= $escaper->escapeHtml($brand->getShortDescription()) ?></span>
+                        <?php endif; ?>
+                    </span>
+                </a>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+</section>

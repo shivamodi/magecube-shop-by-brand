@@ -1,0 +1,49 @@
+.magecube-brand-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+    .magecube-brand-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 1024px) {
+    .magecube-brand-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+.magecube-brand-card {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    background: #fff;
+    border: 1px solid rgba(27, 27, 58, 0.1);
+    border-radius: 1rem;
+    padding: 1rem 1.1rem;
+    text-decoration: none;
+    color: inherit;
+}
+.magecube-brand-card:hover {
+    border-color: #ee672f;
+}
+.magecube-brand-logo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border-radius: 0.75rem;
+    background: #f7f4ef;
+}
+.magecube-brand-hero {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+    background: #1b1b3a;
+    color: #fff;
+    border-radius: 1.25rem;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.magecube-brand-hero img {
+    width: 84px;
+    height: 84px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 1rem;
+}

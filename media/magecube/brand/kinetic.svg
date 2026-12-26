@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Kinetic">
+  <rect width="128" height="128" rx="24" fill="#3b1d12"/>
+  <path d="M34 86 L64 28 L94 86" fill="none" stroke="#ffb703" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M48 86h32" stroke="#ffb703" stroke-width="10" stroke-linecap="round"/>
+</svg>

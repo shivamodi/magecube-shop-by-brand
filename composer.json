@@ -1,0 +1,28 @@
+{
+    "name": "magecube/module-shop-by-brand",
+    "description": "Shop by Brand pages, admin brand management, and product brand links for Magento 2.",
+    "type": "magento2-module",
+    "license": [
+        "OSL-3.0",
+        "AFL-3.0"
+    ],
+    "version": "1.0.0",
+    "require": {
+        "php": ">=8.2",
+        "magento/framework": "*",
+        "magento/module-catalog": "*",
+        "magento/module-eav": "*",
+        "magento/module-backend": "*"
+    },
+    "suggest": {
+        "magecube/module-layered-navigation": "Adds brand logos to Hyva layered navigation filters."
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Magecube\\ShopByBrand\\": "src/app/code/Magecube/ShopByBrand/"
+        }
+    }
+}
